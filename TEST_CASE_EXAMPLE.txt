@@ -1,0 +1,211 @@
+================================================================================
+TEST CASE GENERATOR - SAMPLE TEST CASE
+================================================================================
+
+USER STORY TO TEST:
+"As a customer, I want to add items to my shopping cart so that I can purchase them later"
+
+================================================================================
+GENERATED TEST CASE #1 (POSITIVE)
+================================================================================
+
+Test Case ID: TC_AUTO_001
+Title: Successful addition of item to shopping cart with valid product
+Type: Positive
+Status: Ready to Execute
+
+PRECONDITIONS:
+- User is logged into the system
+- Product catalog is loaded
+- Shopping cart is empty initially
+
+TEST STEPS:
+1. Browse the product catalog
+2. Select a product with valid details (e.g., Laptop, PROD_001)
+3. Click 'Add to Cart' button
+4. Verify item appears in the shopping cart
+5. Check cart total is updated
+
+TEST DATA:
+- Product Name: Laptop
+- Product ID: PROD_001
+- Quantity: 1
+- Price: $999.99
+
+EXPECTED RESULT:
+✓ Item is successfully added to cart
+✓ Cart count increases by 1
+✓ Total price is updated correctly
+✓ Success message is displayed to the user
+
+================================================================================
+GENERATED TEST CASE #2 (NEGATIVE)
+================================================================================
+
+Test Case ID: TC_AUTO_003
+Title: Handling invalid or out-of-stock product
+Type: Negative
+Status: Ready to Execute
+
+PRECONDITIONS:
+- Product is marked as out of stock
+- Add to Cart button should be disabled
+
+TEST STEPS:
+1. Browse catalog for out-of-stock item
+2. Attempt to click 'Add to Cart' button
+3. Observe system response
+
+TEST DATA:
+- Product Status: out_of_stock
+- Button State: disabled
+
+EXPECTED RESULT:
+✓ System prevents adding out-of-stock item
+✓ Error message displayed: "Product is currently unavailable"
+✓ Add to Cart button is disabled or grayed out
+
+================================================================================
+GENERATED TEST CASE #3 (EDGE CASE)
+================================================================================
+
+Test Case ID: TC_AUTO_006
+Title: Adding multiple items to cart
+Type: Edge
+Status: Ready to Execute
+
+PRECONDITIONS:
+- Multiple products are available
+- Cart can hold unlimited items
+
+TEST STEPS:
+1. Add first product to cart (Product A, Qty: 1)
+2. Add second product to cart (Product B, Qty: 2)
+3. Add third product to cart (Product C, Qty: 3)
+4. Verify all items appear in cart
+5. Check total calculation
+
+TEST DATA:
+- Products: Product A, Product B, Product C
+- Quantities: 1, 2, 3
+- Total Items Expected: 6
+
+EXPECTED RESULT:
+✓ All items are added successfully
+✓ Cart displays all 3 products with correct quantities
+✓ Total price is sum of all products
+✓ Cart count shows 6 items total
+
+================================================================================
+HOW TO TEST THE GENERATOR
+================================================================================
+
+1. OPEN THE APPLICATION:
+   - Go to: http://localhost:5000
+   
+2. CLICK "Generate Test Cases" in the sidebar
+
+3. ENTER THIS USER STORY:
+   "As a customer, I want to add items to my shopping cart so that I can 
+    purchase them later"
+
+4. CLICK "Generate Test Cases" BUTTON
+
+5. OBSERVE:
+   ✓ System shows "Success!" message
+   ✓ Statistics show: 2 Positive (22%), 3 Negative (33%), 4 Edge (45%)
+   ✓ 9 test case cards appear with IDs: TC_AUTO_001 through TC_AUTO_009
+   ✓ Each card shows Type (Positive/Negative/Edge) color-coded
+   ✓ Click any card to see full details in a modal window
+
+6. VERIFY DETAILS:
+   - Click "TC_AUTO_001" to see positive test case details
+   - Click "TC_AUTO_003" to see negative test case details
+   - Click "TC_AUTO_006" to see edge case details
+
+7. EXPORT (OPTIONAL):
+   - Click "Download as JSON" to save test cases
+   - Click "Save to System" to store locally
+
+================================================================================
+EXPECTED OUTPUT STATISTICS
+================================================================================
+
+Total Test Cases Generated: 9
+
+Coverage Breakdown:
+├── Positive Test Cases: 2 (22%)
+│   ├── TC_AUTO_001: Successful addition of item with valid product
+│   └── TC_AUTO_002: Item details persist in shopping cart
+│
+├── Negative Test Cases: 3 (33%)
+│   ├── TC_AUTO_003: Out-of-stock product handling
+│   ├── TC_AUTO_004: Invalid quantity entry
+│   └── TC_AUTO_005: Adding without authentication
+│
+└── Edge Cases: 4 (45%)
+    ├── TC_AUTO_006: Multiple items to cart
+    ├── TC_AUTO_007: Large quantity of single item
+    ├── TC_AUTO_008: Special characters in product names
+    └── TC_AUTO_009: Cart persistence across browser sessions
+
+================================================================================
+SAMPLE USER STORIES TO TEST
+================================================================================
+
+Try these user stories in the generator:
+
+1. "As a user, I want to reset my password using email so that I can regain 
+    access to my account"
+
+2. "As a user, I want to search for products by keyword so that I can find 
+    items quickly"
+
+3. "As a user, I want to log in with my username and password so that I can 
+    access my account"
+
+4. "As a user, I want to update my profile information so that my account 
+    details are current"
+
+5. "As a user, I want to view my order history so that I can track my 
+    purchases"
+
+================================================================================
+KEY BENEFITS DEMONSTRATED
+================================================================================
+
+✓ SPEED:        Create 9 test cases in 30 seconds (vs 2-3 hours manual)
+✓ CONSISTENCY:  Every test case follows the same professional format
+✓ COVERAGE:     Includes positive, negative, and edge case scenarios
+✓ QUALITY:      Comprehensive preconditions, steps, and expected results
+✓ REUSABLE:     Export as JSON for integration with test management tools
+✓ MAINTAINABLE: Easy to update and regenerate as requirements change
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If test cases don't generate:
+1. Ensure Flask server is running (check terminal for "Running on...")
+2. Clear browser cache (Ctrl+Shift+Delete)
+3. Refresh the page (F5 or Ctrl+R)
+4. Check user story format (should be "As a..., I want to... so that...")
+
+If you see an error:
+1. Check that you entered text in the user story field
+2. Verify the Flask server hasn't crashed
+3. Try a simpler user story first
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. ✓ Test the generator with sample user stories (this file)
+2. ✓ Verify all 9 test cases are generated correctly
+3. ✓ Click individual test cases to view details
+4. ✓ Download/Save generated test cases
+5. → Export to your test management tool (TestRail, Jira, etc.)
+6. → Execute the test cases in your testing process
+7. → Track results and generate reports
+
+================================================================================

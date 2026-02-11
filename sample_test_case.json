@@ -1,0 +1,185 @@
+{
+  "sample_user_story": "As a customer, I want to add items to my shopping cart so that I can purchase them later",
+  "generated_test_cases": [
+    {
+      "test_case_id": "TC_AUTO_001",
+      "test_case_title": "Successful addition of item to shopping cart with valid product",
+      "test_type": "Positive",
+      "preconditions": [
+        "User is logged into the system",
+        "Product catalog is loaded",
+        "Shopping cart is empty initially"
+      ],
+      "test_steps": [
+        "1. Browse the product catalog",
+        "2. Select a product with valid details",
+        "3. Click 'Add to Cart' button",
+        "4. Verify item appears in the shopping cart",
+        "5. Check cart total is updated"
+      ],
+      "test_data": {
+        "product_name": "Laptop",
+        "product_id": "PROD_001",
+        "quantity": "1",
+        "price": "$999.99"
+      },
+      "expected_result": "Item is successfully added to cart. Cart count increases by 1. Total price is updated correctly. Success message is displayed to the user."
+    },
+    {
+      "test_case_id": "TC_AUTO_002",
+      "test_case_title": "Verify item details persist in shopping cart",
+      "test_type": "Positive",
+      "preconditions": [
+        "User is logged in",
+        "Product is available in catalog"
+      ],
+      "test_steps": [
+        "1. Add product to cart",
+        "2. Navigate away from product page",
+        "3. Return to shopping cart",
+        "4. Verify product details are intact"
+      ],
+      "test_data": {
+        "product": "Wireless Mouse",
+        "quantity": "2"
+      },
+      "expected_result": "Product information persists in cart. Quantity remains as entered. Price calculation is correct."
+    },
+    {
+      "test_case_id": "TC_AUTO_003",
+      "test_case_title": "Handling invalid or out-of-stock product",
+      "test_type": "Negative",
+      "preconditions": [
+        "Product is marked as out of stock",
+        "Add to Cart button should be disabled"
+      ],
+      "test_steps": [
+        "1. Browse catalog for out-of-stock item",
+        "2. Attempt to click 'Add to Cart' button",
+        "3. Observe system response"
+      ],
+      "test_data": {
+        "product_status": "out_of_stock",
+        "button_state": "disabled"
+      },
+      "expected_result": "System prevents adding out-of-stock item. Error message displayed: 'Product is currently unavailable'. Add to Cart button is disabled or grayed out."
+    },
+    {
+      "test_case_id": "TC_AUTO_004",
+      "test_case_title": "Adding item with invalid quantity",
+      "test_type": "Negative",
+      "preconditions": [
+        "Product is in stock",
+        "Quantity field accepts user input"
+      ],
+      "test_steps": [
+        "1. Select a product",
+        "2. Enter invalid quantity (negative number or zero)",
+        "3. Attempt to add to cart"
+      ],
+      "test_data": {
+        "quantity": "-5"
+      },
+      "expected_result": "System rejects invalid quantity. Error message shown: 'Quantity must be greater than zero'. Item is not added to cart."
+    },
+    {
+      "test_case_id": "TC_AUTO_005",
+      "test_case_title": "Adding item without user authentication",
+      "test_type": "Negative",
+      "preconditions": [
+        "User is not logged in",
+        "Cart feature requires authentication"
+      ],
+      "test_steps": [
+        "1. Access product page without logging in",
+        "2. Click 'Add to Cart' button",
+        "3. Check system behavior"
+      ],
+      "test_data": {
+        "user_session": "none",
+        "authentication": "required"
+      },
+      "expected_result": "System redirects to login page. Message shown: 'Please log in to add items to cart'. Item is not added."
+    },
+    {
+      "test_case_id": "TC_AUTO_006",
+      "test_case_title": "Adding multiple items to cart",
+      "test_type": "Edge",
+      "preconditions": [
+        "Multiple products are available",
+        "Cart can hold unlimited items"
+      ],
+      "test_steps": [
+        "1. Add first product to cart",
+        "2. Add second product to cart",
+        "3. Add third product to cart",
+        "4. Verify all items appear in cart",
+        "5. Check total calculation"
+      ],
+      "test_data": {
+        "products": ["Product A", "Product B", "Product C"],
+        "quantities": [1, 2, 3]
+      },
+      "expected_result": "All items are added successfully. Cart displays all 3 products. Total price is sum of all products. Cart count shows 3."
+    },
+    {
+      "test_case_id": "TC_AUTO_007",
+      "test_case_title": "Adding large quantity of single item",
+      "test_type": "Edge",
+      "preconditions": [
+        "Product has sufficient stock",
+        "System has quantity limits"
+      ],
+      "test_steps": [
+        "1. Select a product",
+        "2. Enter large quantity (e.g., 1000)",
+        "3. Add to cart",
+        "4. Monitor system performance"
+      ],
+      "test_data": {
+        "quantity": "1000",
+        "product_stock": "5000"
+      },
+      "expected_result": "System handles large quantity. Cart updates correctly. Price calculation is accurate. No performance degradation."
+    },
+    {
+      "test_case_id": "TC_AUTO_008",
+      "test_case_title": "Adding item with special characters or unicode",
+      "test_type": "Edge",
+      "preconditions": [
+        "Product names may contain special characters",
+        "System supports unicode"
+      ],
+      "test_steps": [
+        "1. Add product with special characters in name (e.g., 'Café®')",
+        "2. Verify cart displays correctly",
+        "3. Check cart export/save functionality"
+      ],
+      "test_data": {
+        "product_name": "Café® Premium Coffee™",
+        "special_chars": "true"
+      },
+      "expected_result": "Special characters are displayed correctly in cart. Export to file maintains character integrity. No data corruption."
+    },
+    {
+      "test_case_id": "TC_AUTO_009",
+      "test_case_title": "Cart persistence across browser sessions",
+      "test_type": "Edge",
+      "preconditions": [
+        "User adds items to cart",
+        "Browser cookies/session storage enabled"
+      ],
+      "test_steps": [
+        "1. Add product to cart",
+        "2. Close browser completely",
+        "3. Reopen browser and navigate to site",
+        "4. Log in with same account",
+        "5. Check if cart items persist"
+      ],
+      "test_data": {
+        "session_type": "user_account_based"
+      },
+      "expected_result": "Cart items persist after browser restart. Items are available on next login. Cart state is restored completely."
+    }
+  ]
+}

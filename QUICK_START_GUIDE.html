@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Generator - Quick Start Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+        }
+        .step {
+            background: #f0f7ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .code-box {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #28a745;
+        }
+        .example {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Case Generator - Quick Start Guide</h1>
+        
+        <h2>What You Have</h2>
+        <p>An automated test case generator that converts user stories into comprehensive test cases instantly, without manual effort.</p>
+
+        <h2>How to Test It</h2>
+        
+        <div class="step">
+            <h3>Step 1: Navigate to the Generator</h3>
+            <p>Go to http://localhost:5000 and click <strong>"Generate Test Cases"</strong> in the sidebar</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Enter a User Story</h3>
+            <p>Copy and paste one of these sample user stories:</p>
+            
+            <div class="example">
+                <strong>Example 1 (Shopping Cart):</strong>
+                <div class="code-box">As a customer, I want to add items to my shopping cart so that I can purchase them later</div>
+            </div>
+
+            <div class="example">
+                <strong>Example 2 (Login):</strong>
+                <div class="code-box">As a user, I want to log in with my credentials so that I can access my account</div>
+            </div>
+
+            <div class="example">
+                <strong>Example 3 (Search):</strong>
+                <div class="code-box">As a user, I want to search for products by keyword so that I can find items quickly</div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Click Generate Button</h3>
+            <p>The system will automatically generate <strong>9 test cases</strong>:</p>
+            <ul>
+                <li><strong>2 Positive Test Cases</strong> - Normal operation scenarios</li>
+                <li><strong>3 Negative Test Cases</strong> - Error and edge condition handling</li>
+                <li><strong>4 Edge Cases</strong> - Boundary conditions and special scenarios</li>
+            </ul>
+        </div>
+
+        <h2>Sample Generated Test Case</h2>
+        
+        <table>
+            <tr>
+                <th>Attribute</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td><strong>Test Case ID</strong></td>
+                <td>TC_AUTO_001</td>
+            </tr>
+            <tr>
+                <td><strong>Title</strong></td>
+                <td>Successful addition of item to shopping cart with valid product</td>
+            </tr>
+            <tr>
+                <td><strong>Type</strong></td>
+                <td>Positive</td>
+            </tr>
+            <tr>
+                <td><strong>Preconditions</strong></td>
+                <td>
+                    • User is logged into the system<br>
+                    • Product catalog is loaded<br>
+                    • Shopping cart is empty initially
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Test Steps</strong></td>
+                <td>
+                    1. Browse the product catalog<br>
+                    2. Select a product with valid details<br>
+                    3. Click 'Add to Cart' button<br>
+                    4. Verify item appears in the shopping cart<br>
+                    5. Check cart total is updated
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Test Data</strong></td>
+                <td>
+                    • Product: Laptop<br>
+                    • Quantity: 1<br>
+                    • Price: $999.99
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Expected Result</strong></td>
+                <td>Item is successfully added to cart. Cart count increases by 1. Total price is updated correctly. Success message is displayed.</td>
+            </tr>
+        </table>
+
+        <h2>Features You Can Try</h2>
+
+        <div class="success">
+            <h3>✓ Smart Test Case Generation</h3>
+            <p>Automatically generates positive, negative, and edge case test scenarios</p>
+        </div>
+
+        <div class="success">
+            <h3>✓ View Detailed Test Cases</h3>
+            <p>Click any generated test case to see full details in a modal view</p>
+        </div>
+
+        <div class="success">
+            <h3>✓ Download Results</h3>
+            <p>Export generated test cases as JSON format</p>
+        </div>
+
+        <div class="success">
+            <h3>✓ Coverage Analysis</h3>
+            <p>See breakdown of positive (22%), negative (33%), and edge (45%) test coverage</p>
+        </div>
+
+        <h2>Expected Output Format</h2>
+
+        <p>Each generated test case includes:</p>
+
+        <div class="code-box">
+{
+  "test_case_id": "TC_AUTO_001",
+  "test_case_title": "Successful execution of main feature",
+  "test_type": "Positive",
+  "preconditions": ["Requirement 1", "Requirement 2"],
+  "test_steps": ["Step 1", "Step 2", "Step 3"],
+  "test_data": {"key": "value"},
+  "expected_result": "Expected outcome"
+}
+        </div>
+
+        <h2>Benefits Demonstrated</h2>
+
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>Manual Approach</th>
+                <th>Automated Approach</th>
+            </tr>
+            <tr>
+                <td><strong>Time to Create 9 Test Cases</strong></td>
+                <td>2-3 hours</td>
+                <td>30 seconds</td>
+            </tr>
+            <tr>
+                <td><strong>Consistency</strong></td>
+                <td>Variable quality</td>
+                <td>Always structured</td>
+            </tr>
+            <tr>
+                <td><strong>Coverage</strong></td>
+                <td>May miss edge cases</td>
+                <td>Comprehensive coverage</td>
+            </tr>
+            <tr>
+                <td><strong>Maintainability</strong></td>
+                <td>Manual updates needed</td>
+                <td>Auto-generated, easy to update</td>
+            </tr>
+            <tr>
+                <td><strong>Cost</strong></td>
+                <td>High (manual labor)</td>
+                <td>Low (one-time setup)</td>
+            </tr>
+        </table>
+
+        <h2>Try It Now!</h2>
+
+        <div class="success">
+            <h3>Ready to test?</h3>
+            <p>Go to <strong>http://localhost:5000</strong>, click "Generate Test Cases" and try one of the sample user stories above!</p>
+            <p>You should see 9 comprehensive test cases generated in seconds with:</p>
+            <ul>
+                <li>Clear test case IDs</li>
+                <li>Descriptive titles</li>
+                <li>Detailed preconditions</li>
+                <li>Step-by-step instructions</li>
+                <li>Test data specifications</li>
+                <li>Expected results</li>
+            </ul>
+        </div>
+
+        <h2>Keyboard Shortcuts</h2>
+        <p>While using the generator:</p>
+        <ul>
+            <li><strong>Ctrl+Enter</strong> - Generate test cases (when in text area)</li>
+            <li><strong>Click test card</strong> - View detailed test case information</li>
+            <li><strong>Escape</strong> - Close detail modal</li>
+        </ul>
+
+        <h2>Need Help?</h2>
+        <p>The system works best with user stories in this format:</p>
+        <div class="code-box">As a [user role], I want to [action/feature] so that [benefit/reason]</div>
+
+        <p><strong>All user stories are supported!</strong> Try:</p>
+        <ul>
+            <li>Account management (login, password reset, profile update)</li>
+            <li>Shopping features (add to cart, checkout, payment)</li>
+            <li>Search and filtering</li>
+            <li>Data management (create, read, update, delete)</li>
+            <li>Notification systems</li>
+            <li>Any other business requirement</li>
+        </ul>
+    </div>
+</body>
+</html>
